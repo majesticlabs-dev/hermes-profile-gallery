@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "generated_by": "hermes-profile-gallery",
+  "description": "Curated index of installable Hermes profile distributions.",
+  "profiles": [
+    {
+      "slug": "chief-of-staff",
+      "name": "Chief of Staff",
+      "status": "seed",
+      "trust_level": "official",
+      "category": "operations",
+      "summary": "Hermes-native Chief of Staff operator for intake routing, priority spine, heartbeat reviews, task ledgers, escalation rules, and verification gates.",
+      "source_repo": "https://github.com/majesticlabs-dev/hermes-chief-of-staff",
+      "install": "hermes profile install github.com/majesticlabs-dev/hermes-chief-of-staff --alias",
+      "maintainer": "MajesticLabs",
+      "profile_page": "profiles/chief-of-staff.md",
+      "required_env": [],
+      "included": {
+        "skills": [
+          "hermes-chief-of-staff",
+          "context-router"
+        ],
+        "cron": [
+          "daily-heartbeat",
+          "weekly-review",
+          "meeting-ingestion-followup"
+        ],
+        "mcp": [],
+        "tools": []
+      },
+      "safety_notes": [
+        "Review bundled cron prompts before enabling them.",
+        "Existing repo is currently a starter kit and should be upgraded with distribution.yaml before being treated as a polished distribution."
+      ],
+      "last_reviewed": "2026-06-19"
+    }
+  ]
+}
