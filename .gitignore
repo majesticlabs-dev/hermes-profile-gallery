@@ -6,3 +6,8 @@ node_modules/
 dist/
 build/
 *.log
+__pycache__/
+*.py[cod]
+.coverage
+coverage.xml
+.pytest_cache/

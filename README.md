@@ -58,13 +58,24 @@ Every listed profile should include:
 - Maintainer and source repo
 - Last-reviewed date
 
+### Admission rule
+
+`listed` means more than “interesting.” Before admission, maintainers must be able to inspect the source, install it into a clean profile, and reproduce the documented behavior. The profile page must record:
+
+- a positive install-and-smoke path
+- at least one boundary or failure case
+- safety notes for credentials, tools, MCP servers, and cron side effects
+- a last-reviewed date and concrete review evidence
+
+`seed` and `candidate` entries are pre-admission references. They must state the blocking gap and must not be presented as validated distributions. The current Chief of Staff entry remains a **seed** because its source repo does not yet contain `distribution.yaml`.
+
 Hard exclusions for profile distributions:
 
 - No `.env`
 - No `auth.json`
 - No memories or sessions
-- No `state.db*`
-- No logs, caches, local workspace, or user data
+- No runtime databases, process state, or lock files (`state.db*`, `hermes_state.db`, `response_store.db*`, `gateway*.json`, `*.pid`, `auth.lock`)
+- No logs, caches, generated output, backups, local workspace, or user data
 
 ## Repository layout
 
@@ -74,8 +85,15 @@ registry.json
 profiles/
   index.md
   chief-of-staff.md
+scripts/
+  validate.py
+tests/
+  test_validate.py
+LICENSES/
+  Apache-2.0.txt
 submission-guidelines.md
 trust-levels.md
+THIRD_PARTY_NOTICES.md
 ```
 
 ## Add a profile
@@ -90,19 +108,16 @@ trust-levels.md
 ## Local validation
 
 ```bash
-python3 -m json.tool registry.json >/tmp/hermes-profile-gallery-registry.json
-python3 - <<'PY'
-from pathlib import Path
-required = [Path('README.md'), Path('profiles/index.md'), Path('registry.json')]
-missing = [str(p) for p in required if not p.exists()]
-raise SystemExit(f'Missing required files: {missing}' if missing else 'ok')
-PY
+python3 -B -m unittest tests/test_validate.py -v
+python3 -B scripts/validate.py
 ```
+
+The dependency-free validator enforces the exact registry fields and their profile-page metadata, admission evidence for `listed` entries, local Markdown targets, forbidden private/generated artifacts, and common secret patterns.
 
 ## Roadmap
 
 - Add 3–5 official reference profile distributions.
-- Add lightweight CI for registry schema validation and link checks.
+- Run the local validator in lightweight CI.
 - Add screenshots / demo transcripts for each official profile.
 - Add `hermes profile browse` / `hermes profile search` only after the gallery has real supply.
 - Consider a true marketplace only after third-party profiles and repeated install demand justify moderation, ranking, and monetization.

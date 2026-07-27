@@ -33,4 +33,6 @@ Before a profile graduates into the index:
 - [ ] Has no secrets, memories, sessions, logs, caches, or state DB files
 - [ ] Installs into a clean test profile
 - [ ] Smoke prompt runs successfully
+- [ ] Documents a positive path and a boundary/failure case
+- [ ] Records dated review evidence
 - [ ] Cron jobs are disclosed and not auto-enabled

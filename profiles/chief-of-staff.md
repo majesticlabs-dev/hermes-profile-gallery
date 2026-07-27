@@ -4,6 +4,7 @@
 **Status:** Seed / reference profile candidate  
 **Maintainer:** MajesticLabs  
 **Source:** https://github.com/majesticlabs-dev/hermes-chief-of-staff
+**Last reviewed:** 2026-06-19
 
 Install a Hermes-native Chief of Staff operator: intake routing, priority spine, auto-resolution policy, heartbeat reviews, task ledgers, meeting ingestion, escalation rules, model-routing discipline, and verification gates.
 
@@ -66,3 +67,7 @@ The existing repo is a strong starter kit, but it should be upgraded into a firs
 - smoke-install verification notes
 
 Until then, this gallery lists it as a seed/reference candidate rather than a fully polished distribution.
+
+## Last-reviewed evidence
+
+The gallery record dated 2026-06-19 documents an inspectable starter kit and the missing `distribution.yaml`. It does not claim a clean distribution install or reproducible smoke result; those remain admission blockers.

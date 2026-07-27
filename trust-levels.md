@@ -6,7 +6,7 @@ The profile gallery is intentionally conservative. A Hermes profile can contain 
 
 Maintained by Hermes/MajesticLabs or treated as a canonical reference profile.
 
-Requirements:
+Requirements for an admitted (`listed`) official profile:
 
 - Maintained source repo
 - `distribution.yaml`
@@ -15,6 +15,8 @@ Requirements:
 - Smoke install verified
 - Cron/tool side effects documented
 - Maintainer accepts issues or PRs
+
+An official **seed** may be shown as a clearly labeled reference before it meets these admission requirements. Trust identifies provenance; status identifies validation maturity.
 
 ## Verified
 
